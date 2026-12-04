@@ -112,7 +112,8 @@ def write_checksums(files: list[Path]) -> Path:
         h = hashlib.sha256(f.read_bytes()).hexdigest()
         lines.append(f"{h}  {f.name}")
     sums = DIST / "SHA256SUMS.txt"
-    sums.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    # LF, а не CRLF: иначе `sha256sum -c` на Linux/macOS не найдёт файл
+    sums.write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
     return sums
 
 
