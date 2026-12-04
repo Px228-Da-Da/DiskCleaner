@@ -2199,6 +2199,13 @@ def _preparse_lang(argv: list[str] | None) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Вывод в файл/конвейер идёт в кодировке ANSI: символ, которого в ней нет,
+    # не должен ронять программу — заменяем его на «?»
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
     _preparse_lang(argv)
     args = parse_args(argv)
 

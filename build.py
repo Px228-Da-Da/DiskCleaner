@@ -117,6 +117,12 @@ def write_checksums(files: list[Path]) -> Path:
 
 
 def main() -> int:
+    # Консоль CI (и английская Windows) — cp1252: русский текст иначе роняет сборку
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(description="Build DiskCleaner.exe")
     ap.add_argument("--onedir", action="store_true", help="папка вместо одного exe (+ zip)")
     ap.add_argument("--nuitka", action="store_true", help="собрать Nuitka вместо PyInstaller")
