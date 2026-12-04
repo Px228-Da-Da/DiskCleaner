@@ -1,0 +1,16 @@
+# Журналы удалений содержат пути с вашего компьютера — не публикуйте их
+cleanup_c_log*.txt
+cleanup_log*.txt
+cleanup_plan*.txt
+
+# Сборка
+dist/
+build/
+build_tmp/
+*.spec
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
